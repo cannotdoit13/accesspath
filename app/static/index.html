@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AccessPath</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Deterministic indoor navigation</p>
+    <h1>AccessPath</h1>
+    <p>Find a route that respects stated accessibility constraints.</p>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Plan a route</h2>
+      <form id="route-form">
+        <label for="query">Describe your trip and needs</label>
+        <textarea id="query" rows="3">From lobby to conference room, wheelchair, prefer elevator</textarea>
+        <button type="submit">Find verified route</button>
+      </form>
+      <p class="hint">Try “from lobby to training room, step-free, avoid narrow” or add “minimum 1.2m”.</p>
+      <div id="route-result" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <div><p class="eyebrow">Local administrator</p><h2>Edge status</h2></div>
+        <button id="refresh" class="secondary">Refresh</button>
+      </div>
+      <p>Closing an edge increments graph and edge versions and creates an audit record.</p>
+      <div id="edges"></div>
+    </section>
+  </main>
+  <footer>This prototype is not a life-safety system. Follow posted guidance and on-site staff.</footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
